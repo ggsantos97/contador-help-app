@@ -1,0 +1,90 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <div class="spacer"></div>
+  </div>
+
+  <mat-card class="filters" appearance="outlined">
+    <mat-card-content>
+      <form [formGroup]="form" class="filters-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Periodo</mat-label>
+          <mat-date-range-input [rangePicker]="picker" [formGroup]="form">
+            <input matStartDate formControlName="start" placeholder="Inicio" />
+            <input matEndDate formControlName="end" placeholder="Fim" />
+          </mat-date-range-input>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" type="button" (click)="reload()" [disabled]="loading()">
+          <mat-icon>refresh</mat-icon>
+          Atualizar
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="kpis">
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Faturado</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="kpi-value">{{ totals().billed | currency: 'BRL' }}</div>
+        <div class="kpi-sub">{{ totals().count }} notas</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Canceladas</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="kpi-value">{{ totals().cancelledValue | currency: 'BRL' }}</div>
+        <div class="kpi-sub">{{ totals().cancelledCount }} notas</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card appearance="outlined" class="table-card">
+    <mat-card-header>
+      <mat-card-title>Notas no periodo</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="table-wrap">
+        <table mat-table [dataSource]="items()" class="mat-elevation-z0">
+          <ng-container matColumnDef="issueDate">
+            <th mat-header-cell *matHeaderCellDef>Emissao</th>
+            <td mat-cell *matCellDef="let row">{{ row.issueDate | date }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="cnpj">
+            <th mat-header-cell *matHeaderCellDef>CNPJ</th>
+            <td mat-cell *matCellDef="let row">{{ row.cnpj }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="value">
+            <th mat-header-cell *matHeaderCellDef align="end">Valor</th>
+            <td mat-cell *matCellDef="let row" align="end">{{ row.value | currency: 'BRL' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="cancelled">
+            <th mat-header-cell *matHeaderCellDef>Cancelada</th>
+            <td mat-cell *matCellDef="let row">
+              <mat-icon [class.cancelled]="row.cancelled">{{ row.cancelled ? 'cancel' : 'check_circle' }}</mat-icon>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+
+      @if (!loading() && items().length === 0) {
+        <div class="empty">Nenhuma nota no periodo selecionado.</div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
+

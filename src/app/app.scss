@@ -1,0 +1,31 @@
+html,
+body {
+  height: 100%;
+}
+
+.shell {
+  height: 100dvh;
+}
+
+.sidenav {
+  width: 260px;
+}
+
+.brand {
+  padding: 16px 16px 8px;
+  font: var(--mat-sys-title-large);
+}
+
+.toolbar .spacer {
+  flex: 1;
+}
+
+.content {
+  padding: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+a.active {
+  background: color-mix(in srgb, var(--mat-sys-primary) 12%, transparent);
+}
